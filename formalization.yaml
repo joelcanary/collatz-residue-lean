@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "A bound for Roosendaal's residue in the 3x+1 problem"
+  description: >-
+    For a positive integer N whose Collatz orbit reaches 1, let O and E be the numbers of odd and of even terms
+    before the first 1, and let Res(N) = 2^E / (3^O N) be Roosendaal's residue. He conjectures Res(N) <= Res(993) =
+    1.2531... (strong) and that Res is bounded (weak); both are open and neither is proved here. This project proves
+    five statements. (1) Every N < 65536 reaches 1 and satisfies Res(N) <= Res(993), by a kernel computation.
+    (2) If Res(m) <= R for all m < M that reach 1, then every N that reaches 1 satisfies
+    Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9), where K is the number of odd terms >= M. (3) Hence
+    Res(N) <= Res(993) exp(1/65535) (1 + K/21845)^(1/9) for every N that reaches 1. (4) Hence 1 <= Res(N) < 2
+    when O <= 1445000; a preprint of Luo has this for O <= 512. (5) In integers, 3^O N <= 2^E < 2 * 3^O N
+    in the same range, so the number of halvings is determined by N and O.
+  authors:
+    - "Joel Cruz Cabrera"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joel Cruz Cabrera"
+
+sources:
+  - title: "On the 3x + 1 problem"
+    authors:
+      - "Eric Roosendaal"
+    id: "http://www.ericr.nl/wondrous/index.html"
+    type: "website"
+    location: "Definition of the residue, its product formula, and Conjectures 2a (weak) and 2b (strong); the page residues.html of the same site reports the computation up to 2^32."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Source of the definition and of the conjectures. The conjectures are not proved here."
+  - title: "Iteration Steps of 3x+1 Problem"
+    authors:
+      - "Youchun Luo"
+    id: "https://arxiv.org/abs/2506.23070"
+    type: "paper"
+    location: "Version 3, Lemma 2.2, Lemma 3.1, Theorem 3.5 and Corollary 3.6."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Preprint. It proves Res(N) < O(N)^(1/9) for O(N) >= 20 and Res(N) < 2 for O(N) <= 512, assuming the 3x+1
+      conjecture. The use of distinct odd terms that are not multiples of 3, which gives the exponent 1/9, is
+      already there. The proof here is different in that the orbit is cut at its first term below M and a finite
+      check is used for the rest.
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B83"
+    - "11B37"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+  notes: >-
+    The statements and their proofs were proposed by Claude Code, which also wrote all of the Lean code, the README
+    and these metadata. The human author directed the work and is responsible for the submission.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No separate human review of the Lean code has been made before submission. Mechanical checks: a full build; the
+    axioms of the five compared theorems are propext, Classical.choice and Quot.sound; the bound and the integer
+    inequalities were also tested outside Lean, with exact integers for the latter, for every N up to 200000 and four
+    larger numbers.
+
+status:
+  scope: >-
+    Positive integers whose orbit reaches 1. Neither of Roosendaal's conjectures is proved, and nothing is claimed
+    about whether an orbit reaches 1, except for the finite check N < 65536.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - description: "Every N with 1 <= N < 65536 reaches 1 and has Res(N) <= Res(993)."
+      declaration: "CollatzResidue.residue_le_993"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "A bound R for the residues below M gives Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9) for every N that reaches 1, with K the number of odd terms >= M."
+      declaration: "CollatzResidue.residue_le_of_bound"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Res(N) <= Res(993) exp(1/65535) (1 + K/21845)^(1/9) for every N that reaches 1, with K the number of odd terms >= 65536."
+      declaration: "CollatzResidue.residue_le"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "1 <= Res(N) < 2 if the orbit of N reaches 1 with at most 1445000 odd terms."
+      declaration: "CollatzResidue.residue_lt_two"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "3^O N <= 2^E < 2 * 3^O N in the same range."
+      declaration: "CollatzResidue.two_pow_evens_bounds"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  notes: >-
+    T is the usual Collatz map on the natural numbers. Reaches N says that some iterate of N is 1. delay N is the
+    infimum of the set of d with T^[d] N = 1; it is the first such index when the orbit reaches 1, which every
+    statement assumes or proves, and 0 by convention otherwise. odds, evens and oddsFrom M count, among the indices
+    below delay N, the odd terms, the even terms and the odd terms >= M. Res N is the real number
+    2^(evens N) / (3^(odds N) * N), Roosendaal's definition.
+
+alignment:
+  namespaces:
+    - "CollatzResidue"
+  statements:
+    - source: "The strong residue conjecture for N < 65536"
+      lean: "CollatzResidue.residue_le_993"
+      module: "Solution"
+      status: "proved"
+    - source: "From a bound below M to a bound for every N"
+      lean: "CollatzResidue.residue_le_of_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "The explicit bound"
+      lean: "CollatzResidue.residue_le"
+      module: "Solution"
+      status: "proved"
+    - source: "Res(N) < 2 for at most 1445000 odd terms"
+      lean: "CollatzResidue.residue_lt_two"
+      module: "Solution"
+      status: "proved"
+    - source: "The integer form"
+      lean: "CollatzResidue.two_pow_evens_bounds"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to Eric Roosendaal for his public tables, and to the authors of Lean 4 and Mathlib.

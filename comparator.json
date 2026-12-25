@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollatzResidue.residue_le_993",
+    "CollatzResidue.residue_le_of_bound",
+    "CollatzResidue.residue_le",
+    "CollatzResidue.residue_lt_two",
+    "CollatzResidue.two_pow_evens_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
