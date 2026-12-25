@@ -8,10 +8,10 @@ project:
     For a positive integer N whose Collatz orbit reaches 1, let O and E be the numbers of odd and of even terms
     before the first 1, and let Res(N) = 2^E / (3^O N) be Roosendaal's residue. He conjectures Res(N) <= Res(993) =
     1.2531... (strong) and that Res is bounded (weak); both are open and neither is proved here. This project proves
-    five statements. (1) Every N < 65536 reaches 1 and satisfies Res(N) <= Res(993), by a kernel computation.
-    (2) If Res(m) <= R for all m < M that reach 1, then every N that reaches 1 satisfies
-    Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9), where K is the number of odd terms >= M. (3) Hence
-    Res(N) <= Res(993) exp(1/65535) (1 + K/21845)^(1/9) for every N that reaches 1. (4) Hence 1 <= Res(N) < 2
+    five statements. (1) Every positive N < 65536 reaches 1 and satisfies Res(N) <= Res(993), by a kernel computation.
+    (2) Let M >= 3. If Res(m) <= R for all positive m < M that reach 1, then every positive N that reaches 1 satisfies
+    Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9), where K is the number of odd terms >= M. (3) Hence, with
+    M = 65536, Res(N) <= Res(993) exp(1/65535) (1 + K/21845)^(1/9) for every positive N that reaches 1. (4) Hence 1 <= Res(N) < 2
     when O <= 1445000; a preprint of Luo has this for O <= 512. (5) In integers, 3^O N <= 2^E < 2 * 3^O N
     in the same range, so the number of halvings is determined by N and O.
   authors:
@@ -88,19 +88,19 @@ status:
       comparator_config: "comparator.json"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-    - description: "A bound R for the residues below M gives Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9) for every N that reaches 1, with K the number of odd terms >= M."
+    - description: "Let M >= 3. If Res(m) <= R for all positive m < M that reach 1, then Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9) for every positive N that reaches 1, with K the number of odd terms >= M."
       declaration: "CollatzResidue.residue_le_of_bound"
       file: "Solution.lean"
       comparator_config: "comparator.json"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-    - description: "Res(N) <= Res(993) exp(1/65535) (1 + K/21845)^(1/9) for every N that reaches 1, with K the number of odd terms >= 65536."
+    - description: "Res(N) <= Res(993) exp(1/65535) (1 + K/21845)^(1/9) for every positive N that reaches 1, with K the number of odd terms >= 65536."
       declaration: "CollatzResidue.residue_le"
       file: "Solution.lean"
       comparator_config: "comparator.json"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-    - description: "1 <= Res(N) < 2 if the orbit of N reaches 1 with at most 1445000 odd terms."
+    - description: "1 <= Res(N) < 2 if N is positive and its orbit reaches 1 with at most 1445000 odd terms."
       declaration: "CollatzResidue.residue_lt_two"
       file: "Solution.lean"
       comparator_config: "comparator.json"
@@ -129,7 +129,7 @@ alignment:
       lean: "CollatzResidue.residue_le_993"
       module: "Solution"
       status: "proved"
-    - source: "From a bound below M to a bound for every N"
+    - source: "From a bound below M, with M >= 3, to a bound for every positive N that reaches 1"
       lean: "CollatzResidue.residue_le_of_bound"
       module: "Solution"
       status: "proved"

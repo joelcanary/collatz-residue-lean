@@ -16,10 +16,12 @@ that `Res` is bounded (weak). Both are open, and **neither is proved here**.
 `1 ≤ Res(N) < 2` says that `3^O·N ≤ 2^E < 2·3^O·N`: the number of halvings is determined by `N` and by the number of
 odd terms.
 
+In the table, `N ≥ 1` is a number whose orbit reaches `1`; the first row proves that it does.
+
 | Result | Lean name |
 |---|---|
-| Every `N < 65536` reaches `1` and has `Res(N) ≤ Res(993)` | `CollatzResidue.residue_le_993` |
-| If `Res(m) ≤ R` for all `m < M`, then `Res(N) ≤ R · e^(1/(M−1)) · (1 + 3K/(M−1))^(1/9)`, with `K` the number of odd terms `≥ M` | `CollatzResidue.residue_le_of_bound` |
+| Every `N` with `1 ≤ N < 65536` reaches `1` and has `Res(N) ≤ Res(993)` | `CollatzResidue.residue_le_993` |
+| Let `M ≥ 3`. If `Res(m) ≤ R` for all `1 ≤ m < M` whose orbit reaches `1`, then `Res(N) ≤ R · e^(1/(M−1)) · (1 + 3K/(M−1))^(1/9)`, with `K` the number of odd terms `≥ M` | `CollatzResidue.residue_le_of_bound` |
 | The explicit bound of the theorem | `CollatzResidue.residue_le` |
 | `1 ≤ Res(N) < 2` if `O(N) ≤ 1 445 000` | `CollatzResidue.residue_lt_two` |
 | `3^O·N ≤ 2^E < 2·3^O·N` if `O(N) ≤ 1 445 000` | `CollatzResidue.two_pow_evens_bounds` |
@@ -31,7 +33,7 @@ proofs. No `sorry`, no `native_decide`; the results depend only on `propext`, `C
 
 1. **Product formula** (`Main.lean`, `res_eq`). `Res(N)` is the product of `1 + 1/(3a)` over the odd terms `a ≠ 1` of
    the orbit. This identity is on Roosendaal's page.
-2. **Cut at the first term below `M`** (`Lemma.lean`, `residue_bound`). From there on the product is the residue of a
+2. **Cut at the first term below `M`**, for `M ≥ 3` (`Lemma.lean`, `residue_bound`). From there on the product is the residue of a
    number below `M`, hence at most `R`.
 3. **The terms before the cut** are distinct, odd and at least `M`, and at most one of them is a multiple of `3`,
    because `3x + 1` never is. That one contributes at most `e^(1/(3M))`.
