@@ -36,12 +36,13 @@ sources:
     id: "https://arxiv.org/abs/2506.23070"
     type: "paper"
     location: "Version 3, Lemma 2.2, Lemma 3.1, Theorem 3.5 and Corollary 3.6."
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Preprint. It proves Res(N) < O(N)^(1/9) for O(N) >= 20 and Res(N) < 2 for O(N) <= 512, assuming the 3x+1
       conjecture. The use of distinct odd terms that are not multiples of 3, which gives the exponent 1/9, is
-      already there. The proof here is different in that the orbit is cut at its first term below M and a finite
+      already there. The result here extends Corollary 3.6 from 512 to 1445000 odd terms, for each N whose own
+      orbit reaches 1. The proof differs in that the orbit is cut at its first term below M and a finite
       check is used for the rest.
 
 classification:
