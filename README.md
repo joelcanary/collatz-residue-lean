@@ -7,7 +7,12 @@ first `1`, and
 > `Res(N) = 2^E(N) / (3^O(N) · N)`.
 
 [Roosendaal](http://www.ericr.nl/wondrous/index.html) conjectures that `Res(N) ≤ Res(993) = 1.2531…` (strong) and
-that `Res` is bounded (weak). Both are open, and **neither is proved here**.
+that `Res` is bounded (weak). **Neither is proved here.** The strong conjecture is open.
+
+> **Earlier proofs of stronger results.** The bound `Res(N) < 2` was already proved in Lean for *every* `N` whose orbit
+> reaches `1`, in [wrc-lean](https://github.com/antidepersonalizationer/wrc-lean) (September 2026). It contains
+> `residue_lt_two` below, and it settles the weak conjecture. We found it after publishing this repository.
+> See [Earlier work](#earlier-work).
 
 > **Theorem.** Let `N ≥ 1` be a number whose orbit reaches `1`, and let `K` be the number of odd terms `≥ 65536`
 > before the first `1`. Then `Res(N) ≤ Res(993) · e^(1/65535) · (1 + K/21845)^(1/9)`.
@@ -54,9 +59,19 @@ proofs. No `sorry`, no `native_decide`; the results depend only on `propext`, `C
   `Res(N) < O(N)^(1/9)` if `O(N) ≥ 20`, hence `Res(N) < 2` if `O(N) ≤ 512`, assuming the `3x + 1` conjecture. The idea
   of using that the terms are odd, distinct and not multiples of `3`, and so the exponent `1/9`, is in that paper.
 
-What is added here is the cut at `M`, which turns a finite check into a bound for every `N` and moves the range from
-`512` to `1 445 000`; the hypothesis is only that the orbit of `N` itself reaches `1`; and everything is checked by
-Lean. We found no earlier formalization of the residue in Palomar, on GitHub or on arXiv (search of 25 December 2026).
+- **[wrc-lean](https://github.com/antidepersonalizationer/wrc-lean)** (Lean 4, 23 September 2026): `Res(N) < 2` for every
+  `N` whose orbit reaches `1`, and `Res(N) < 63/50` for `N ≤ 2²⁶`.
+- **B. Nikzad, K. Frinkle and F. Bagherzadeh**, *On Bounds for Reciprocal Sums and Residues in Collatz Orbits, and
+  Their Consequences*, [hexagon:2611.00033](https://hexagonmath.org/abs/2611.00033) (preprint, November 2026):
+  `Res(N) < 4/3` for every `N` whose orbit reaches `1`, taking two of Roosendaal's computed records as inputs.
+- **E. Bauberg**, *The Collatz residue is bounded*, [EB_Mathematics](https://github.com/eranbx/EB_Mathematics) (Lean 4,
+  8 December 2026): the weak conjecture, with a constant of about `10^278` and no computed records.
+
+We have read the statements of the last three, but we have not checked or built their proofs. An earlier version of this
+page said that the weak conjecture was open and that we had found no earlier formalization. Both were wrong.
+
+What is left here is the cut at `M`, which turns a finite check into a bound for every `N`, and the explicit bound in
+terms of `K`. That bound is below `4/3` for `K ≤ 16 326`; for larger `K` the results above are stronger.
 
 `residue_le_of_bound` can be used with larger checks. With Roosendaal's computation (`M = 2³²`), which is not verified
 in Lean, it would give `Res(N) < 2` for up to about `9.4 · 10¹⁰` odd terms.

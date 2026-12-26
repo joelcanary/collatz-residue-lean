@@ -7,7 +7,9 @@ project:
   description: >-
     For a positive integer N whose Collatz orbit reaches 1, let O and E be the numbers of odd and of even terms
     before the first 1, and let Res(N) = 2^E / (3^O N) be Roosendaal's residue. He conjectures Res(N) <= Res(993) =
-    1.2531... (strong) and that Res is bounded (weak); both are open and neither is proved here. This project proves
+    1.2531... (strong) and that Res is bounded (weak); neither is proved here. The weak one was already proved in Lean,
+    as Res(N) < 2 for every N that reaches 1, in github.com/antidepersonalizationer/wrc-lean, which contains (4) and (5).
+    This project proves
     five statements. (1) Every positive N < 65536 reaches 1 and satisfies Res(N) <= Res(993), by a kernel computation.
     (2) Let M >= 3. If Res(m) <= R for all positive m < M that reach 1, then every positive N that reaches 1 satisfies
     Res(N) <= R exp(1/(M-1)) (1 + 3K/(M-1))^(1/9), where K is the number of odd terms >= M. (3) Hence, with
